@@ -1,18 +1,36 @@
 namespace interfaces
 
+// Lesson 05: Traits and generics (14 minutes)
+// Goal: describe behavior once and apply it to multiple types.
+// C often uses a function-pointer table; here generic dispatch is static.
+// Run: blood check && blood test
+// The supplied tests expect two implementations and a generic aggregation.
+
+// Provided interface. Each implementing type supplies area.
+// Self means the implementing type; it is a read borrow in this signature.
 trait Area {
     fn area(s: Self) -> u64
 }
 struct Square { side: u64 }
 struct Rectangle { width: u64, height: u64 }
 
+// Assignment 1a: implement a square's area from its side.
+// For side 3 the area is 9.
 impl Area for Square {
     fn area(s: Square) -> u64 { 0 }
 }
+// Assignment 1b: implement a rectangle's area from width and height.
+// For width 3 and height 4 the area is 12.
 impl Area for Rectangle {
     fn area(s: Rectangle) -> u64 { 0 }
 }
 
+// Assignment 2: sum the area of all items, regardless of concrete T.
+// T: Area is a trait constraint; call the trait method for each item.
+// Two squares with sides 2 and 3 -> 13; an empty slice would return 0.
+// Do not inspect concrete type fields from the generic function.
+// Stretch: define Triangle, implement Area, and add your own test.
+// Experiment: pass a type lacking Area to the generic function, then undo.
 fn total_area<T: Area>(items: [T]) -> u64 {
     // TODO
     0

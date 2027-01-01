@@ -55,7 +55,7 @@ You should see `Blood Book is ready. Run blood test to start.` from the native e
 | **120 min** | | |
 
 ## How to work
-- Open the lesson's README, then edit **exercise.blood**, not its test file (except temporary experiments and writing optional tests).
+- Open **exercise.blood** for self-contained instructions, expected behavior and syntax hints. The lesson README offers extra context. Edit the implementations, not the supplied tests (except temporary experiments and writing optional tests).
 - Run `blood check` for syntax, types and ownership; run `blood test` for behavior. Most pure tests can run with `blood test --engine vm` without Clang, but lesson 7's file-handle test needs native execution.
 - From the repository root, use `./lesson 03` to check and test that lesson (or enter its directory and run the commands directly).
 - Move on as soon as the supplied tests pass; the experiment prompts are there to make you see why a compiler rule exists. Timebox each one.

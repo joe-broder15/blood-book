@@ -1,15 +1,32 @@
 namespace basics
 
+// Lesson 01: Basics (12 minutes)
+// Goal: translate C-style loops and small functions to Blood.
+// A [T] is a borrowed slice with length, unlike a bare C pointer.
+// Use let for locals; the tail expression is returned.
+// Run: blood check && blood test
+// Start with the TODOs below. The provided tests should fail until you finish.
+
+// Assignment 1: sum just the even elements of values.
+// Examples: [1, 2, 3, 4] -> 6; [] -> 0; [5, 7] -> 0.
+// Hint: declare a u64 accumulator, iterate using for n in values,
+// and use the remainder operator %. Do not read outside the slice.
 fn sum_even(values: [u64]) -> u64 {
     // TODO
     0
 }
 
+// Assignment 2: classify n using these exact strings:
+// 0 -> "zero", 1 through 9 -> "small", 10 or above -> "large".
+// Hint: if / else if / else can produce a value without a return statement.
 fn classify(n: u64) -> str {
     // TODO
     "unknown"
 }
 
+// Provided smoke-test entry point. Run blood run to try the native executable.
+// This function declares the Stdio service and propagates I/O failure with ?.
+// Leave it alone for this lesson; std.sys.Stdio is explained in lesson 06.
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     std.sys.Stdio.write_out("Blood Book is ready. Run blood test to start.\n")?
 }
