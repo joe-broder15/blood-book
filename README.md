@@ -6,25 +6,37 @@ A practical tour for an experienced C programmer. The goal is to understand what
 
 ## 0. Setup and first run (10 min)
 
-Install Blood following the [upstream installation instructions at the pinned release](https://github.com/anomalyco/blood/blob/v0.0.30/README.md). On Linux x86-64 the native toolchain needs Clang 16+ and a compatible glibc environment. If you already have Blood installed, use:
+### Recommended: Nix (x86_64 Linux, including NixOS)
 
-```sh
-blood toolchain install 0.0.30
-blood --version
-clang --version
-```
-
-On NixOS you need to make the upstream Linux executable runnable as well as supplying Clang. A development shell alone will not necessarily supply the executable's expected dynamic loader. If your existing Blood installation works, use that; otherwise use a compatible Linux environment or your usual FHS/nix-ld setup. NixOS-specific setup was not verified by this workbook. Do not modify your system configuration just to do these exercises.
-
-Clone, open the first lesson and verify the compiler:
+With Nix flakes enabled, nothing needs to be installed globally. The flake
+pins Blood 0.0.30 and the native LLVM/Clang toolchain. The first
+`nix develop` downloads the dependencies and rebuilds Blood's standard
+library to match the Nix-patched compiler; subsequent shells reuse the
+Nix store.
 
 ```sh
 git clone https://github.com/joe-broder15/blood-book.git
-cd blood-book/exercises/01-basics
+cd blood-book
+nix develop
+blood --version
+clang --version
+
+cd exercises/01-basics
 blood run
 blood check
 blood test
 ```
+
+You can use the same shell for every lesson. The package manifests and
+flake both pin the version, so don't run `blood update` inside the shell.
+The flake targets x86_64-linux; the release requires an x86-64-v3 CPU.
+If you are on another platform, follow the manual path below.
+
+### Alternative: existing Blood installation
+
+Install Blood following the [upstream installation instructions at the pinned release](https://github.com/anomalyco/blood/blob/v0.0.30/README.md).
+Use Blood 0.0.30 and Clang 16 or newer (on Linux x86-64), then follow the
+same clone and lesson commands above, skipping `nix develop`.
 
 You should see `Blood Book is ready. Run blood test to start.` from the native executable. The initial **tests should fail**; the compiler should accept the starter files. Each exercise is an independent Blood package with no third-party dependencies.
 
@@ -43,7 +55,7 @@ You should see `Blood Book is ready. Run blood test to start.` from the native e
 | **120 min** | | |
 
 ## How to work
-- Open the lesson's README, then edit **exercise.blood**, not its test file (except temporary experiments and writing optional tests).
+- Open **exercise.blood** for self-contained instructions, expected behavior and syntax hints. The lesson README offers extra context. Edit the implementations, not the supplied tests (except temporary experiments and writing optional tests).
 - Run `blood check` for syntax, types and ownership; run `blood test` for behavior. Most pure tests can run with `blood test --engine vm` without Clang, but lesson 7's file-handle test needs native execution.
 - From the repository root, use `./lesson 03` to check and test that lesson (or enter its directory and run the commands directly).
 - Move on as soon as the supplied tests pass; the experiment prompts are there to make you see why a compiler rule exists. Timebox each one.

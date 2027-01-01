@@ -1,14 +1,35 @@
 namespace ownership
 
+// Lesson 03: Ownership, borrowing and views (18 minutes)
+// Goal: understand which C pointer/ownership conventions Blood checks for you.
+// A normal parameter borrows for reading; mut borrows exclusively for writing;
+// move transfers ownership. A view borrows a lender's storage.
+// Run: blood check && blood test
+
+// Assignment 1: borrow the prefix before the first ASCII space.
+// "blue moon" -> "blue"; "solo" -> "solo"; "" and " leading" -> "".
+// Return a slice of s, not a newly allocated string.
+// Hint: s.chars() iterates scalar values; ASCII space is 32.
+// For this exercise all input is ASCII so byte and character positions agree.
+// The from clause documents the returned view's source.
 fn first_word(s: str) -> view str from { s } {
     // TODO: view of the prefix before first space (ASCII inputs)
     s[0..0]
 }
 
+// Assignment 2: store name in names, transferring ownership.
+// The vector is borrowed mutably; the string arrives by move.
+// Hint: Vec.push stores an owned element. No clone is required.
+// Experiment: in the test, reference value after append_name moves it.
+// Run blood test to see why the compiler refuses the use, then undo.
 fn append_name(mut names: Vec<str>, move name: str) {
     // TODO
 }
 
+// Assignment 3: return .None for an empty vector or .Some with
+// an independent owned copy of the first string otherwise.
+// Hint: len() checks emptiness; indexing borrows, clone() makes a copy.
+// Do not consume or modify names: callers must be able to use it afterward.
 fn copy_first(names: Vec<str>) -> Option<str> {
     // TODO
     .None

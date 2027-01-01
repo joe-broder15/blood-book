@@ -1,9 +1,28 @@
 namespace resources
 
+// Lesson 07: Linear resources, defer and property tests (14 minutes)
+// Goal: manage a file descriptor without C's manually enforced cleanup rules.
+// A linear value must be consumed exactly once; defer handles structured exits,
+// including propagated failures (not traps).
+// Run: blood check && blood test
+// This lesson needs the native toolchain for its MemFs test. The tests provide
+// an in-memory filesystem; they don't touch real files.
+
+// Assignment 1: open path with std.sys.OpenHow.Truncate,
+// write the entire line and close the file even if the write fails.
+// Use std.sys.Fs.open and std.sys.Fs.write_all; propagate failure with ?.
+// A std.os.Fd is linear, so register close_quiet with defer and move the fd.
+// Experiment: omit the cleanup and observe the compiler's linear-resource
+// refusal, then restore it.
 fn write_line(path: str, line: str) needs { std.sys.Fs } fails { std.sys.IoError } {
     // TODO
 }
 
+// Assignment 2: clamp n to the interval 0..100.
+// Inputs 0, 50, 101 -> 0, 50, 100. u64 cannot be negative.
+// Read exercise_tests.blood: the seeded tape test asserts range and idempotence.
+// Optionally run blood test --engine vm -k "normalization property" --fuzz 100
+// and temporarily break the clamp to see a counterexample; restore it.
 fn normalize(n: u64) -> u64 {
     // TODO: clamp to 0..100
     n

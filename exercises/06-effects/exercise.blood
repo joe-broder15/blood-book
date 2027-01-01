@@ -1,5 +1,14 @@
 namespace effects
 
+// Lesson 06: Services, layers and typed effects (20 minutes)
+// Goal: express dependencies without passing a C context pointer everywhere.
+// needs names the services a function may call; provide wires their layers.
+// Run: blood check && blood test
+// The two implementations below are supplied deterministic stand-ins for hardware.
+
+// Provided service contract: a meter supplies a u64 reading.
+// Low and High are interchangeable implementations (20 and 95).
+// A caller chooses a layer, while the business logic sees only Meter.
 service Meter {
     fn read() -> u64
 }
@@ -10,11 +19,21 @@ layer High: Meter {
     fn read() -> u64 { 95 }
 }
 
+// Assignment 1: read the currently provided Meter and compare to limit.
+// A reading equal to the limit must trigger an alert.
+// Use Meter.read(); there should be no special-case logic for Low versus High.
+// The same function is tested with both layers.
 fn needs_alert(limit: u64) -> bool needs { Meter } {
     // TODO: read from Meter, compare to inclusive threshold
     false
 }
 
+// Assignment 2: wire Low in a provide block and invoke needs_alert.
+// The wrapper does not need a Meter from its caller because it supplies one.
+// Hint: provide { Low } { ... } evaluates with Low available.
+// Experiment: remove needs from needs_alert or the provide from this wrapper;
+// run blood check and inspect the refusal. Restore it.
+// Stretch: add a third layer and test an equality boundary.
 fn check_with_low(limit: u64) -> bool {
     // TODO: provide Low to needs_alert
     false

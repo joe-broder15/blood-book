@@ -1,16 +1,40 @@
 namespace errors
 
+// Lesson 04: Typed errors, options and refinements (17 minutes)
+// Goal: replace C sentinel/error-code conventions with typed failure paths.
+// fails declares errors a function can raise; ? propagates them.
+// Option<T> has .Some(value) and .None.
+// Run: blood check && blood test
+
+// Provided error type and refinement.
+// @derive generates implementations for copying and display.
+// Percent constrains u64 to the inclusive range 0..100.
+// Percent.check returns an Option rather than trapping on invalid input.
 @derive(Copy, Show) struct InvalidLength { declared: u64, actual: u64 }
 type Percent = u64 where self <= 100
 
+// Assignment 1: parse a tiny length-prefixed frame.
+// byte 0 is the declared payload length; the following bytes are the payload.
+// [2, 10, 20] -> 2; [0] -> 0.
+// No byte 0: fail InvalidLength with declared: 0 and actual: 0.
+// Mismatch: fail InvalidLength with the header length and actual payload length.
+// Check len() before indexing; Blood traps out-of-bounds access.
+// Hint: to_u64() converts the u8 header; use fail with an error value.
 fn frame_len(bytes: [u8]) -> u64 fails { InvalidLength } {
     // TODO
     0
 }
+// Assignment 2: call frame_len and translate any declared failure to zero.
+// Valid [1, 9] -> 1; mismatched [9, 1] -> 0.
+// Hint: ?? supplies a fallback value when an operation fails.
 fn payload_len_or_zero(bytes: [u8]) -> u64 {
     // TODO
     0
 }
+// Assignment 3: use the refinement's checked conversion.
+// 0 and 100 must produce .Some; 101 must produce .None.
+// Experiment: call frame_len in a function without fails, try or ??.
+// Inspect the compiler's error; restore the working code.
 fn checked_percent(n: u64) -> Option<Percent> {
     // TODO
     .None
