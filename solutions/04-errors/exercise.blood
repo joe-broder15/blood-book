@@ -1,0 +1,18 @@
+namespace errors
+
+@derive(Copy, Show) struct InvalidLength { declared: u64, actual: u64 }
+type Percent = u64 where self <= 100
+
+fn frame_len(bytes: [u8]) -> u64 fails { InvalidLength } {
+    if bytes.len() == 0 { fail InvalidLength { declared: 0, actual: 0 } }
+    let declared = bytes[0].to_u64()
+    let actual = bytes.len() - 1
+    if declared != actual { fail InvalidLength { declared, actual } }
+    declared
+}
+fn payload_len_or_zero(bytes: [u8]) -> u64 {
+    frame_len(bytes) ?? 0
+}
+fn checked_percent(n: u64) -> Option<Percent> {
+    Percent.check(n)
+}

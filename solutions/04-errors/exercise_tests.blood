@@ -1,0 +1,32 @@
+namespace errors
+
+test "valid frame" {
+    assert frame_len([2u8, 10u8, 20u8])? == 2
+    assert frame_len([0u8])? == 0
+}
+test "bad declared length" {
+    let got: Result<u64, InvalidLength> = try frame_len([3u8, 10u8])
+    match got {
+        .Ok(_) => assert false,
+        .Err(e) => { assert e.declared == 3; assert e.actual == 1 }
+    }
+}
+test "fallback and empty input" {
+    let empty: [u8; 0] = []
+    assert payload_len_or_zero(empty) == 0
+    assert payload_len_or_zero([9u8, 1u8]) == 0
+    assert payload_len_or_zero([1u8, 9u8]) == 1
+}
+test "percent refinement" {
+    assert checked_percent(100) is .Some(_)
+    assert checked_percent(0) is .Some(_)
+    assert checked_percent(101) is .None
+}
+test "empty frame is a real error" {
+    let empty: [u8; 0] = []
+    let got: Result<u64, InvalidLength> = try frame_len(empty)
+    match got {
+        .Ok(_) => assert false,
+        .Err(e) => { assert e.declared == 0; assert e.actual == 0 }
+    }
+}

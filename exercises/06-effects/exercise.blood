@@ -1,0 +1,21 @@
+namespace effects
+
+service Meter {
+    fn read() -> u64
+}
+layer Low: Meter {
+    fn read() -> u64 { 20 }
+}
+layer High: Meter {
+    fn read() -> u64 { 95 }
+}
+
+fn needs_alert(limit: u64) -> bool needs { Meter } {
+    // TODO: read from Meter, compare to inclusive threshold
+    false
+}
+
+fn check_with_low(limit: u64) -> bool {
+    // TODO: provide Low to needs_alert
+    false
+}

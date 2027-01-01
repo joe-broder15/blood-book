@@ -1,0 +1,20 @@
+namespace resources
+
+test "write in memory, not on disk" {
+    provide { std.sys.MemFs } {
+        write_line("/sample", "hello")?
+        let content = std.sys.Fs.read_text("/sample")?
+        assert content == "hello"
+    }
+}
+test "normalization boundaries" {
+    assert normalize(0) == 0
+    assert normalize(50) == 50
+    assert normalize(101) == 100
+}
+test "normalization property" (seed: u64, mut t: std.Tape) {
+    let n = t.pick(10000)
+    let normalized = normalize(n)
+    assert normalized <= 100
+    assert normalize(normalized) == normalized
+}

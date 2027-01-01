@@ -1,0 +1,15 @@
+namespace basics
+
+fn sum_even(values: [u64]) -> u64 {
+    // TODO
+    0
+}
+
+fn classify(n: u64) -> str {
+    // TODO
+    "unknown"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Blood Book is ready. Run blood test to start.\n")?
+}

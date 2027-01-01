@@ -1,0 +1,19 @@
+namespace interfaces
+
+trait Area {
+    fn area(s: Self) -> u64
+}
+struct Square { side: u64 }
+struct Rectangle { width: u64, height: u64 }
+
+impl Area for Square {
+    fn area(s: Square) -> u64 { 0 }
+}
+impl Area for Rectangle {
+    fn area(s: Rectangle) -> u64 { 0 }
+}
+
+fn total_area<T: Area>(items: [T]) -> u64 {
+    // TODO
+    0
+}

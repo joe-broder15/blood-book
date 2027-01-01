@@ -1,0 +1,17 @@
+namespace basics
+
+fn sum_even(values: [u64]) -> u64 {
+    let total: u64 = 0
+    for n in values {
+        if n % 2 == 0 { total += n }
+    }
+    total
+}
+
+fn classify(n: u64) -> str {
+    if n == 0 { "zero" } else if n < 10 { "small" } else { "large" }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Blood Book is ready. Run blood test to start.\n")?
+}

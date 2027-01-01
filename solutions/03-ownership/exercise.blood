@@ -1,0 +1,18 @@
+namespace ownership
+
+fn first_word(s: str) -> view str from { s } {
+    let end: u64 = 0
+    for ch in s.chars() {
+        if ch == 32 { break }
+        end += 1
+    }
+    s[0..end]
+}
+
+fn append_name(mut names: Vec<str>, move name: str) {
+    names.push(move name)
+}
+
+fn copy_first(names: Vec<str>) -> Option<str> {
+    if names.len() == 0 { .None } else { .Some(names[0].clone()) }
+}

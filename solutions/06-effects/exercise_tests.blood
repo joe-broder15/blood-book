@@ -1,0 +1,18 @@
+namespace effects
+
+test "same logic under low meter" {
+    provide { Low } {
+        assert needs_alert(20)
+        assert !needs_alert(21)
+    }
+}
+test "same logic under high meter" {
+    provide { High } {
+        assert needs_alert(80)
+        assert !needs_alert(96)
+    }
+}
+test "local wiring" {
+    assert check_with_low(20)
+    assert !check_with_low(21)
+}
