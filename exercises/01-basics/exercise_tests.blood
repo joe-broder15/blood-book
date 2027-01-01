@@ -1,0 +1,13 @@
+namespace basics
+
+test "sum even numbers" {
+    assert sum_even([1u64, 2u64, 3u64, 4u64]) == 6
+    assert sum_even([5u64, 7u64]) == 0
+    let empty: [u64; 0] = []
+    assert sum_even(empty) == 0
+}
+test "classification cases" {
+    assert classify(0) == "zero"
+    assert classify(9) == "small"
+    assert classify(10) == "large"
+}

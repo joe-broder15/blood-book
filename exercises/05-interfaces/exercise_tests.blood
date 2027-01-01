@@ -1,0 +1,8 @@
+namespace interfaces
+
+test "square area" {
+    assert total_area([Square { side: 2 }, Square { side: 3 }]) == 13
+}
+test "rectangle area" {
+    assert total_area([Rectangle { width: 3, height: 4 }, Rectangle { width: 2, height: 6 }]) == 24
+}

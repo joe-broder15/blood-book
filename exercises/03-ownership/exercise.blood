@@ -1,0 +1,15 @@
+namespace ownership
+
+fn first_word(s: str) -> view str from { s } {
+    // TODO: view of the prefix before first space (ASCII inputs)
+    s[0..0]
+}
+
+fn append_name(mut names: Vec<str>, move name: str) {
+    // TODO
+}
+
+fn copy_first(names: Vec<str>) -> Option<str> {
+    // TODO
+    .None
+}

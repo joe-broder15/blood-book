@@ -1,0 +1,20 @@
+namespace ownership
+
+test "prefix view" {
+    assert first_word("blue moon") == "blue"
+    assert first_word("solo") == "solo"
+    assert first_word("") == ""
+    assert first_word(" leading") == ""
+}
+test "store a name, copy it independently" {
+    let names = Vec.new<str>()
+    let value = "Ada"
+    append_name(mut names, move value)
+    assert names.len() == 1
+    assert copy_first(names) == .Some("Ada")
+    assert names[0] == "Ada"
+}
+test "empty vector" {
+    let names = Vec.new<str>()
+    assert copy_first(names) == .None
+}

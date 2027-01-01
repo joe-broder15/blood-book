@@ -1,0 +1,8 @@
+# Native compiler outputs and local caches
+.blood/
+.blood-cache/
+.blood_db/
+*.o
+*.bin
+*.exe
+*.dSYM/

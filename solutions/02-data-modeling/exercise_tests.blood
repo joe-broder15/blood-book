@@ -1,0 +1,14 @@
+namespace modeling
+
+test "counter mutation and method calls" {
+    let c = Counter.new()
+    assert c.value() == 0
+    c.add(3)
+    c.add(8)
+    assert c.value() == 11
+}
+test "all reading variants" {
+    assert describe(.Missing) == "missing"
+    assert describe(.Sample(42)) == "sample: 42"
+    assert describe(.Error { code: 7 }) == "error: 7"
+}
